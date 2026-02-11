@@ -1,0 +1,127 @@
+<!DOCTYPE HTML>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Formulário de Login e Registro com HTML5 e CSS3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <a class="links" id="paracadastro"></a>
+        <a class="links" id="paralogin"></a>
+
+        <div class="content">
+
+            <!-- MENSAGEM NO TOPO -->
+            <div id="mensagem" class="mensagem"></div>
+
+            <!-- FORMULÁRIO DE LOGIN -->
+            <div id="login">
+                <form method="post" action="">
+                    <h1>Login</h1>
+
+                    <p>
+                        <label for="nome_login">Seu e-mail</label>
+                        <input id="nome_login" name="nome_login" required
+                            type="text" placeholder="ex. joaogomes@gmail.com"/>
+                    </p>
+
+                    <p>
+                        <label for="email_login">Sua senha</label>
+                        <input id="email_login" name="email_login" required
+                            type="password" placeholder="ex. 12345678"/>
+                    </p>
+
+                    <p>
+                        <input type="checkbox" name="manterlogado" id="manterlogado" />
+                        <label for="manterlogado">Manter-me logado</label>
+                    </p>
+
+                    <p>
+                        <input type="submit" value="Logar" />
+                    </p>
+
+                    <p class="link">
+                        Ainda não possui login?
+                        <a href="#paracadastro">Cadastre-se</a>
+                    </p>
+                </form>
+            </div>
+
+            <!-- FORMULÁRIO DE CADASTRO -->
+            <div id="cadastro">
+                <form method="post" action="" onsubmit="return finalizarCadastro()">
+                    <h1>Cadastro</h1>
+
+                    <p>
+                        <label for="nome_cad">Seu nome</label>
+                        <input id="nome_cad" name="nome_cad" required
+                            type="text" placeholder="Nome"/>
+                    </p>
+
+                    <p>
+                        <label for="email_cad">Seu e-mail</label>
+                        <input id="email_cad" name="email_cad" required
+                            type="email" placeholder="joaogomes@gmail.com"/>
+                    </p>
+
+                    <p>
+                        <label for="senha_cad">Sua senha</label>
+                        <input id="senha_cad" name="senha_cad" required
+                            type="password" placeholder="Senha"/>
+                    </p>
+
+                    <p>
+                        <input type="submit" value="Cadastrar"/>
+                    </p>
+
+                    <p class="link">
+                        Já possui conta?
+                        <a href="#paralogin">Ir para Login</a>
+                    </p>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function finalizarCadastro() {
+
+            var nome = document.getElementById("nome_cad").value;
+            var email = document.getElementById("email_cad").value;
+            var senha = document.getElementById("senha_cad").value;
+
+            if (nome === "" || email === "" || senha === "") {
+                mostrarMensagem("Preencha todos os campos!", "erro");
+                return false;
+            }
+
+            // Volta para o login
+            window.location.hash = "#paralogin";
+
+            // Mostra mensagem de sucesso
+            setTimeout(function () {
+                mostrarMensagem("Cadastro realizado com sucesso!", "sucesso");
+            }, 100);
+
+            return false; // impede envio real
+        }
+
+        function mostrarMensagem(texto, tipo) {
+            var msg = document.getElementById("mensagem");
+
+            msg.innerHTML = texto;
+            msg.className = "mensagem " + tipo;
+            msg.style.display = "block";
+
+            setTimeout(function () {
+                msg.style.display = "none";
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
